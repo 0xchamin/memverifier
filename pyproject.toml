@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memverifier"
+version = "0.1.0"
+description = "Deterministic security, provenance, quarantine, and retrieval-time RBAC for enterprise AI agent memory."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["fastmcp>=2.0"]
+jwt = ["PyJWT[crypto]>=2.8"]
+dev = ["pytest>=8.0"]
+all = ["memverifier[mcp,jwt,dev]"]
+
+[project.scripts]
+memverifier = "memverifier.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/0xchamin/memverifier"
+Repository = "https://github.com/0xchamin/memverifier"
+Issues = "https://github.com/0xchamin/memverifier/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
