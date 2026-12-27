@@ -31,16 +31,29 @@ Enterprise mode: JWTAuthAdapter (OIDC tid/oid/azp)   ──┘                  
 
 ## Installation
 
+### Install directly from GitHub
+
 ```bash
 # Core library + CLI (zero third-party dependencies)
-pip install memverifier
+pip install "git+https://github.com/0xchamin/memverifier.git"
 
 # With FastMCP server
-pip install "memverifier[mcp]"
+pip install "memverifier[mcp] @ git+https://github.com/0xchamin/memverifier.git"
 
 # Enterprise HTTP MCP + OIDC/JWT validation
-pip install "memverifier[mcp,jwt]"
+pip install "memverifier[mcp,jwt] @ git+https://github.com/0xchamin/memverifier.git"
 ```
+
+### Install from a local clone (development)
+
+```bash
+git clone https://github.com/0xchamin/memverifier.git
+cd memverifier
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[all]"
+```
+
+> PyPI release (`pip install memverifier`) is planned for `v0.1.0`.
 
 ## Quickstart: Local Mode (CLI + Stdio MCP)
 
